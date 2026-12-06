@@ -1,0 +1,203 @@
+{
+  "case": "C5",
+  "staffScale": 1,
+  "requirements": [
+    {
+      "id": "C5-R1",
+      "kind": "key",
+      "text": "The exercise is in the key of C major.",
+      "enforced": true,
+      "strength": "required",
+      "origin": {
+        "source": "teacher",
+        "label": "The teacher",
+        "rules": [
+          "CopyIntent"
+        ],
+        "kind": "Refinement",
+        "rationale": "Key chosen by the teacher"
+      }
+    },
+    {
+      "id": "C5-R2",
+      "kind": "meter",
+      "text": "The exercise is in 4/4 time.",
+      "enforced": true,
+      "strength": "required",
+      "origin": {
+        "source": "teacher",
+        "label": "The teacher",
+        "rules": [
+          "CopyIntent"
+        ],
+        "kind": "Refinement",
+        "rationale": "Meter chosen by the teacher"
+      }
+    },
+    {
+      "id": "C5-R3",
+      "kind": "bars",
+      "text": "The exercise is 8 bars long.",
+      "enforced": true,
+      "strength": "required",
+      "origin": {
+        "source": "teacher",
+        "label": "The teacher",
+        "rules": [
+          "CopyIntent"
+        ],
+        "kind": "Refinement",
+        "rationale": "Number of bars chosen by the teacher"
+      }
+    },
+    {
+      "id": "C5-R4",
+      "kind": "tempo",
+      "text": "The tempo is not faster than 72 beats per minute.",
+      "enforced": true,
+      "strength": "required",
+      "origin": {
+        "source": "teacher",
+        "label": "The teacher",
+        "rules": [
+          "TempoLimit"
+        ],
+        "kind": "Refinement",
+        "rationale": "The requested tempo (72 bpm) is within the comfortable tempo"
+      }
+    },
+    {
+      "id": "C5-R5",
+      "kind": "containsPattern",
+      "text": "The rhythm eighth note + eighth note occurs at least once.",
+      "enforced": true,
+      "strength": "required",
+      "origin": {
+        "source": "teacher",
+        "label": "The teacher",
+        "rules": [
+          "StrengthenLearningPattern"
+        ],
+        "kind": "Refinement",
+        "rationale": "The pattern '8 8' is not mastered in the profile: it remains mandatory as requested"
+      },
+      "pattern": "8 8",
+      "minOccurrences": 1
+    },
+    {
+      "id": "C5-R6",
+      "kind": "range",
+      "text": "Every note lies between C4 and G5, both included.",
+      "enforced": true,
+      "strength": "required",
+      "origin": {
+        "source": "profile",
+        "label": "The learner profile",
+        "rules": [
+          "RangeFromLearner"
+        ],
+        "kind": "Derivation",
+        "rationale": "Range of luca: from MIDI note 60 to 79"
+      },
+      "lowestMidi": 60,
+      "highestMidi": 79
+    },
+    {
+      "id": "C5-R7",
+      "kind": "range",
+      "text": "Every note lies between C4 and G4, both included.",
+      "enforced": true,
+      "strength": "required",
+      "origin": {
+        "source": "need",
+        "needType": "Fixed hand position",
+        "label": "The learner's need “Fixed hand position”",
+        "rules": [
+          "ApplyNeeds"
+        ],
+        "kind": "Derivation",
+        "rationale": "Fixed hand position: the notes stay between MIDI note 60 and 67"
+      },
+      "lowestMidi": 60,
+      "highestMidi": 67
+    },
+    {
+      "id": "C5-R8",
+      "kind": "handSpan",
+      "text": "No two notes played together by the right hand are further apart than 7 semitones (perfect fifth).",
+      "enforced": true,
+      "strength": "required",
+      "origin": {
+        "source": "need",
+        "needType": "Hand span limit",
+        "label": "The learner's need “Hand span limit”",
+        "rules": [
+          "ApplyNeeds"
+        ],
+        "kind": "Derivation",
+        "rationale": "Hand span limit of the right hand: at most 7 semitones (perfect fifth)"
+      },
+      "semitones": 7
+    },
+    {
+      "id": "C5-R9",
+      "kind": "positionChanges",
+      "text": "No melodic leap between two consecutive notes is wider than 7 semitones (perfect fifth), so the right hand never has to change position.",
+      "enforced": true,
+      "strength": "required",
+      "origin": {
+        "source": "need",
+        "needType": "Hand span limit",
+        "label": "The learner's need “Hand span limit”",
+        "rules": [
+          "ApplyNeeds"
+        ],
+        "kind": "Derivation",
+        "rationale": "Hand span limit of the right hand: at most 7 semitones (perfect fifth)"
+      },
+      "semitones": 7
+    },
+    {
+      "id": "C5-R10",
+      "kind": "qualityGoal",
+      "text": "Melodic complexity is low: “Move mostly by step”.",
+      "enforced": true,
+      "strength": "preferred",
+      "origin": {
+        "source": "teacher",
+        "label": "The teacher",
+        "rules": [
+          "CopyQualityGoals"
+        ],
+        "kind": "Refinement",
+        "rationale": "Goal Melodic complexity LOW set by the teacher"
+      },
+      "dimension": "MelodicComplexity",
+      "level": "LOW",
+      "metric": "meanLeap",
+      "min": 0,
+      "max": 0.35
+    },
+    {
+      "id": "C5-R11",
+      "kind": "qualityGoal",
+      "text": "Rhythmic complexity is low: “Use mostly quarter notes and half notes”.",
+      "enforced": true,
+      "strength": "preferred",
+      "origin": {
+        "source": "qualityModel",
+        "label": "A default of the quality model",
+        "rules": [
+          "ApplyImplicitGoals"
+        ],
+        "kind": "Derivation",
+        "rationale": "The teacher sets no goal for Rhythmic complexity: the level LOW set by the quality model applies"
+      },
+      "dimension": "RhythmicComplexity",
+      "level": "LOW",
+      "metric": "shortNoteShare",
+      "min": 0,
+      "max": 0.3
+    }
+  ]
+}

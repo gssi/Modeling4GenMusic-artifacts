@@ -1,0 +1,92 @@
+// Validation of a learner profile. Model L conforms to http://music/profile;
+// model N is the catalog of need types the profile refers to (empty when there is none).
+
+context L!Learner {
+
+  constraint NameRequired {
+    check: self.name.isDefined() and self.name.trim().length() > 0
+    message: "The learner name is required"
+  }
+
+  constraint RangeOrdered {
+    check: self.lowestMidi < self.highestMidi
+    message: "The range is not ordered: the lowest note (" + self.lowestMidi
+      + ") must be lower than the highest (" + self.highestMidi + ")"
+  }
+
+  constraint CatalogForNeeds {
+    check: self.needs.isEmpty() or self.hasCatalog()
+    message: "The profile lists needs but does not indicate the catalog that defines their types"
+  }
+}
+
+context L!Skill {
+
+  constraint SkillLevelBounds {
+    check: self.level >= 0 and self.level <= 5 and self.confidence >= 0 and self.confidence <= 1
+    message: "The skill " + self.area + " has out-of-scale values: level " + self.level
+      + " (allowed 0–5), confidence " + self.confidence + " (allowed 0–1)"
+  }
+}
+
+// A need says nothing by itself: its type, in the catalog, tells which values it takes.
+context L!Need {
+
+  constraint NeedTypeFromCatalog {
+    guard: self.eContainer().hasCatalog()
+    check: self.isTyped()
+    message: "The need is not of a type of the catalog “" + self.eContainer().catalog.name + "”"
+  }
+
+  constraint RequiredParameters {
+    guard: self.eContainer().hasCatalog() and self.isTyped()
+    check: self.missing().isEmpty()
+    message: self.type.caption() + ": missing " + self.missing().collect(p | p.caption()).concat(", ")
+  }
+}
+
+context L!Slot {
+
+  constraint SlotOfTheType {
+    guard: self.eContainer().eContainer().hasCatalog() and self.eContainer().isTyped()
+    check: self.isOfTheType()
+    message: self.eContainer().type.caption() + ": a value does not match any parameter of the type"
+  }
+
+  constraint SlotValue {
+    guard: self.eContainer().eContainer().hasCatalog() and self.eContainer().isTyped() and self.isOfTheType()
+      and self.value.isDefined() and self.value.trim().length() > 0
+    check: needs.problemOf(self.parameter, self.value).isUndefined()
+    message: self.eContainer().type.caption() + ", " + self.parameter.caption().firstToLowerCase() + ": "
+      + needs.problemOf(self.parameter, self.value)
+  }
+}
+
+context L!PatternMastery {
+
+  constraint PatternSyntax {
+    check: rhythm.isValid(self.expression)
+    message: "Invalid rhythm pattern: " + rhythm.errorOf(self.expression)
+  }
+}
+
+operation L!Learner hasCatalog() : Boolean {
+  return self.catalog.isDefined() and not self.catalog.eIsProxy();
+}
+
+operation L!Need isTyped() : Boolean {
+  return self.type.isDefined() and not self.type.eIsProxy() and self.type.eContainer() = self.eContainer().catalog;
+}
+
+operation L!Slot isOfTheType() : Boolean {
+  return self.parameter.isDefined() and self.eContainer().type.parameters.includes(self.parameter);
+}
+
+// Required parameters that have neither a value in the profile nor a default in the catalog.
+operation L!Need missing() : Sequence {
+  return self.type.parameters.select(p | p.required and needs.parameterValue(self, p).isUndefined()).asSequence();
+}
+
+operation Any caption() : String {
+  return self.label.isDefined() and self.label.trim().length() > 0 ? self.label : self.name;
+}

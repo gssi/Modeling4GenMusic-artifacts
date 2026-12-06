@@ -1,0 +1,62 @@
+@namespace(uri="http://music/weaving", prefix="wv")
+package weaving;
+
+import "http://www.eclipse.org/emf/2002/Ecore";
+import "profile.ecore";
+import "exercise.ecore";
+import "quality.ecore";
+import "needs.ecore";
+
+// Connects the input models (profile, teacher's intent, quality model)
+// to the derived spec: each Link traces which elements an element
+// (or an attribute) of the spec comes from, and by which rule.
+class DerivationWeaving {
+  attr String name;
+  ref profile.Learner[1] learner;
+  ref exercise.ExerciseSpec teacherIntent;
+  ref quality.QualityModel qualityModel;
+  ref needs.NeedCatalog needCatalog;
+  ref exercise.ExerciseSpec[1] derivedSpec;
+  val Link[*] links;
+}
+
+abstract class Link {
+  attr String rule;            // e.g. name of the ETL rule
+  attr String rationale;       // readable explanation (open learner model)
+  attr String targetFeature;   // set when the link concerns a single attribute
+  val SourceEnd[+] sources;
+  ref ecore.EObject[1] target;
+}
+
+class SourceEnd {
+  attr Origin origin;
+  attr String feature;
+  ref ecore.EObject[1] element;
+}
+
+// element created in the spec from the sources
+class Derivation extends Link {
+}
+
+// element of the teacher copied and enriched
+class Refinement extends Link {
+}
+
+// value corrected by an EVL fix
+class ConflictFix extends Link {
+  attr String critique;
+  attr String originalValue;
+  attr String newValue;
+}
+
+// quality goal resolved on a band of the quality model
+class Resolution extends Link {
+}
+
+enum Origin {
+  PROFILE = 0;
+  TEACHER = 1;
+  QUALITY_MODEL = 2;
+  RULE_DEFAULT = 3;
+  NEED_CATALOG = 4;   // an effect of a need type
+}

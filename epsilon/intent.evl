@@ -1,0 +1,152 @@
+// Validation of a teaching intent. Model T conforms to http://music/exercise;
+// model L is the learner profile the intent refers to and model Q its quality model (each one
+// empty when there is none).
+
+context T!ExerciseSpec {
+
+  critique TempoAboveComfort {
+    guard: self.hasLearner()
+    check: self.requestedBpm <= self.learner.comfortableBpm
+      or (self.maxBpm > 0 and self.maxBpm <= self.learner.comfortableBpm)
+    message: "The requested tempo (" + self.requestedBpm + " bpm) exceeds the comfortable tempo of "
+      + self.learner.name + " (" + self.learner.comfortableBpm + " bpm)"
+    fix {
+      title: "Limit the tempo to " + self.learner.comfortableBpm + " bpm"
+      do {
+        self.maxBpm = self.learner.comfortableBpm;
+      }
+    }
+  }
+
+  // A need of the learner can bound an attribute of the spec, such as the bars or the tempo. The
+  // derivation applies the bound whatever is asked here: the teacher is told before deriving.
+  critique NeedLimitExceeded {
+    guard: self.hasLearner()
+    check: self.exceededLimits().isEmpty()
+    message: self.exceededLimits().collect(l | l.get("rationale") + " (requested: "
+      + self.requested(l.get("feature")) + ")").concat("; ")
+      + ": the derivation will apply the limit of " + self.learner.name
+  }
+}
+
+context T!ContainsPattern {
+
+  constraint ContainsExcludesConflict {
+    guard: self.pattern.isDefined()
+    check: not self.eContainer().constraints.exists(c |
+      c.isTypeOf(T!ExcludesPattern) and c.pattern.isDefined() and c.pattern.samePattern(self.pattern))
+    message: "The pattern '" + self.pattern.expression + "' is both required and excluded"
+  }
+
+  critique PatternNotIntroduced {
+    guard: self.pattern.isDefined() and self.pattern.kind = T!PatternKind#RHYTHM
+      and self.eContainer().hasLearner()
+    check: not self.eContainer().learner.patterns.exists(p |
+      p.status = L!Mastery#NOT_INTRODUCED and normalize(p.expression) = normalize(self.pattern.expression))
+    message: "The pattern '" + self.pattern.expression + "' has not been introduced to "
+      + self.eContainer().learner.name + " yet"
+  }
+}
+
+context T!ContainsPattern {
+
+  // A leap wider than the hand opens can be played, by moving the hand: the teacher decides.
+  critique LeapBeyondReach {
+    guard: self.pattern.isDefined() and self.pattern.kind = T!PatternKind#INTERVAL
+      and intervals.isValid(self.pattern.expression)
+      and self.eContainer().hasLearner() and self.eContainer().learner.reach().isDefined()
+    check: intervals.maxLeap(self.pattern.expression) <= self.eContainer().learner.reach()
+    message: "The pattern '" + self.pattern.expression + "' contains a leap of "
+      + intervals.maxLeap(self.pattern.expression) + " semitones ("
+      + intervals.nameOf(intervals.maxLeap(self.pattern.expression)) + "), beyond the right hand span of "
+      + self.eContainer().learner.name + " (" + self.eContainer().learner.reach()
+      + " semitones, " + intervals.nameOf(self.eContainer().learner.reach())
+      + "): it requires a change of hand position and may be too demanding"
+  }
+}
+
+context T!ExerciseSpec {
+
+  constraint QualityModelForGoals {
+    guard: self.qualityGoals.notEmpty()
+    check: self.hasQualityModel()
+    message: "Quality goals need a quality model: choose it in the intent"
+  }
+}
+
+context T!QualityGoal {
+
+  // The dimensions are defined by the quality model of the intent: a goal cannot use another one's.
+  constraint GoalDimension {
+    guard: self.eContainer().hasQualityModel()
+    check: self.hasDimension() and self.dimension.eContainer() = self.eContainer().qualityModel
+    message: "A quality goal does not refer to a dimension of the quality model of the intent"
+  }
+
+  constraint OneGoalPerDimension {
+    guard: self.hasDimension()
+    check: self.eContainer().qualityGoals.select(g | g.dimension = self.dimension).size() = 1
+    message: "There is more than one goal for " + self.dimension.caption()
+  }
+
+  // Which skill limits a dimension, if any, is said by the quality model.
+  critique ComplexityAboveLevel {
+    guard: self.level.name = "HIGH" and self.eContainer().hasLearner() and self.hasDimension()
+      and self.dimension.skillLimited
+    check: not self.eContainer().learner.skills.exists(s |
+      s.area = self.dimension.skillArea and s.level <= MAX_LEVEL_FOR_HIGH_WARNING())
+    message: "Goal " + self.dimension.caption() + " HIGH, but the " + self.dimension.skillArea
+      + " skill of the learner is at a low level (≤ " + MAX_LEVEL_FOR_HIGH_WARNING() + ")"
+  }
+}
+
+operation MAX_LEVEL_FOR_HIGH_WARNING() : Integer {
+  return 2;
+}
+
+// What the teacher asks for an attribute of the spec, as text; undefined when nothing is asked.
+// The tempo is asked as requestedBpm and ends up bounding maxBpm.
+operation T!ExerciseSpec requested(feature : String) : Any {
+  if (feature = "maxBpm") { return self.requestedBpm > 0 ? self.requestedBpm.asString() : null; }
+  return needs.read(self, feature);
+}
+
+// The bounds set by the learner's needs that what is asked here goes beyond.
+operation T!ExerciseSpec exceededLimits() : Sequence {
+  return needs.limits(self.learner).select(l |
+    needs.exceeds(self.requested(l.get("feature")), l.get("value"), l.get("combine"))).asSequence();
+}
+
+operation T!ExerciseSpec hasLearner() : Boolean {
+  return self.learner.isDefined() and not self.learner.eIsProxy();
+}
+
+operation T!ExerciseSpec hasQualityModel() : Boolean {
+  return self.qualityModel.isDefined() and not self.qualityModel.eIsProxy();
+}
+
+operation T!QualityGoal hasDimension() : Boolean {
+  return self.dimension.isDefined() and not self.dimension.eIsProxy();
+}
+
+operation Q!QualityDimension caption() : String {
+  return self.label.isDefined() and self.label.trim().length() > 0 ? self.label : self.name;
+}
+
+operation T!Pattern samePattern(other : T!Pattern) : Boolean {
+  return self.kind = other.kind and normalize(self.expression) = normalize(other.expression);
+}
+
+operation normalize(expression : Any) : String {
+  return rhythm.normalize(expression);
+}
+
+// How far the hand that plays the exercise reaches without moving, in semitones: the right one,
+// exercises being for the right hand only. Whatever type of need sets that limit, it is read from
+// the span constraints the learner's needs lead to; undefined when there is none.
+operation L!Learner reach() : Any {
+  var limits = needs.constraints(self, "SpanConstraint")
+    .select(c | c.get("hand") = "RIGHT" and c.get("maxStretchInPosition").isDefined())
+    .collect(c | c.get("maxStretchInPosition").asInteger());
+  return limits.isEmpty() ? null : limits.min();
+}

@@ -1,0 +1,148 @@
+{
+  "case": "C1",
+  "staffScale": 1,
+  "requirements": [
+    {
+      "id": "C1-R1",
+      "kind": "key",
+      "text": "The exercise is in the key of C major.",
+      "enforced": true,
+      "strength": "required",
+      "origin": {
+        "source": "teacher",
+        "label": "The teacher",
+        "rules": [
+          "CopyIntent"
+        ],
+        "kind": "Refinement",
+        "rationale": "Key chosen by the teacher"
+      }
+    },
+    {
+      "id": "C1-R2",
+      "kind": "meter",
+      "text": "The exercise is in 4/4 time.",
+      "enforced": true,
+      "strength": "required",
+      "origin": {
+        "source": "teacher",
+        "label": "The teacher",
+        "rules": [
+          "CopyIntent"
+        ],
+        "kind": "Refinement",
+        "rationale": "Meter chosen by the teacher"
+      }
+    },
+    {
+      "id": "C1-R3",
+      "kind": "bars",
+      "text": "The exercise is 8 bars long.",
+      "enforced": true,
+      "strength": "required",
+      "origin": {
+        "source": "teacher",
+        "label": "The teacher",
+        "rules": [
+          "CopyIntent"
+        ],
+        "kind": "Refinement",
+        "rationale": "Number of bars chosen by the teacher"
+      }
+    },
+    {
+      "id": "C1-R4",
+      "kind": "tempo",
+      "text": "The tempo is not faster than 80 beats per minute.",
+      "enforced": true,
+      "strength": "required",
+      "origin": {
+        "source": "teacher",
+        "label": "The teacher",
+        "rules": [
+          "TempoLimit"
+        ],
+        "kind": "Refinement",
+        "rationale": "The requested tempo (80 bpm) is within the comfortable tempo"
+      }
+    },
+    {
+      "id": "C1-R5",
+      "kind": "containsPattern",
+      "text": "The rhythm eighth note + eighth note occurs at least once.",
+      "enforced": true,
+      "strength": "required",
+      "origin": {
+        "source": "teacher",
+        "label": "The teacher",
+        "rules": [
+          "StrengthenLearningPattern"
+        ],
+        "kind": "Refinement",
+        "rationale": "The pattern '8 8' is not mastered in the profile: it remains mandatory as requested"
+      },
+      "pattern": "8 8",
+      "minOccurrences": 1
+    },
+    {
+      "id": "C1-R6",
+      "kind": "range",
+      "text": "Every note lies between C4 and G5, both included.",
+      "enforced": true,
+      "strength": "required",
+      "origin": {
+        "source": "profile",
+        "label": "The learner profile",
+        "rules": [
+          "RangeFromLearner"
+        ],
+        "kind": "Derivation",
+        "rationale": "Range of anna: from MIDI note 60 to 79"
+      },
+      "lowestMidi": 60,
+      "highestMidi": 79
+    },
+    {
+      "id": "C1-R7",
+      "kind": "qualityGoal",
+      "text": "Rhythmic complexity is low: “Use mostly quarter notes and half notes”.",
+      "enforced": true,
+      "strength": "preferred",
+      "origin": {
+        "source": "teacher",
+        "label": "The teacher",
+        "rules": [
+          "CopyQualityGoals"
+        ],
+        "kind": "Refinement",
+        "rationale": "Goal Rhythmic complexity LOW set by the teacher"
+      },
+      "dimension": "RhythmicComplexity",
+      "level": "LOW",
+      "metric": "shortNoteShare",
+      "min": 0,
+      "max": 0.3
+    },
+    {
+      "id": "C1-R8",
+      "kind": "qualityGoal",
+      "text": "Melodic complexity is low: “Move mostly by step”.",
+      "enforced": true,
+      "strength": "preferred",
+      "origin": {
+        "source": "qualityModel",
+        "label": "A default of the quality model",
+        "rules": [
+          "ApplyImplicitGoals"
+        ],
+        "kind": "Derivation",
+        "rationale": "The teacher sets no goal for Melodic complexity: the level LOW set by the quality model applies"
+      },
+      "dimension": "MelodicComplexity",
+      "level": "LOW",
+      "metric": "meanLeap",
+      "min": 0,
+      "max": 0.35
+    }
+  ]
+}

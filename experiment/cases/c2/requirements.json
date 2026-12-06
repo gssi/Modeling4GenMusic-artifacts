@@ -1,0 +1,222 @@
+{
+  "case": "C2",
+  "staffScale": 1.5,
+  "requirements": [
+    {
+      "id": "C2-R1",
+      "kind": "key",
+      "text": "The exercise is in the key of G major.",
+      "enforced": true,
+      "strength": "required",
+      "origin": {
+        "source": "teacher",
+        "label": "The teacher",
+        "rules": [
+          "CopyIntent"
+        ],
+        "kind": "Refinement",
+        "rationale": "Key chosen by the teacher"
+      }
+    },
+    {
+      "id": "C2-R2",
+      "kind": "meter",
+      "text": "The exercise is in 4/4 time.",
+      "enforced": true,
+      "strength": "required",
+      "origin": {
+        "source": "teacher",
+        "label": "The teacher",
+        "rules": [
+          "CopyIntent"
+        ],
+        "kind": "Refinement",
+        "rationale": "Meter chosen by the teacher"
+      }
+    },
+    {
+      "id": "C2-R3",
+      "kind": "bars",
+      "text": "The exercise is 8 bars long.",
+      "enforced": true,
+      "strength": "required",
+      "origin": {
+        "source": "teacher",
+        "label": "The teacher",
+        "rules": [
+          "CopyIntent"
+        ],
+        "kind": "Refinement",
+        "rationale": "Number of bars chosen by the teacher"
+      }
+    },
+    {
+      "id": "C2-R4",
+      "kind": "tempo",
+      "text": "The tempo is not faster than 72 beats per minute.",
+      "enforced": true,
+      "strength": "required",
+      "origin": {
+        "source": "teacher+profile",
+        "label": "The teacher's request, limited by the learner profile",
+        "rules": [
+          "TempoLimit"
+        ],
+        "kind": "ConflictFix",
+        "rationale": "The requested tempo (90 bpm) exceeds the comfortable tempo of giulia: limited to 72 bpm",
+        "originalValue": "90",
+        "newValue": "72"
+      }
+    },
+    {
+      "id": "C2-R5",
+      "kind": "containsPattern",
+      "text": "The rhythm dotted eighth note + sixteenth note occurs at least 3 times.",
+      "enforced": true,
+      "strength": "required",
+      "origin": {
+        "source": "teacher+profile",
+        "label": "The teacher's request, weighted by the learner profile",
+        "rules": [
+          "StrengthenLearningPattern"
+        ],
+        "kind": "Refinement",
+        "rationale": "The pattern '8. 16' is being learned: it becomes mandatory, with at least 3 occurrences"
+      },
+      "pattern": "8. 16",
+      "minOccurrences": 3
+    },
+    {
+      "id": "C2-R6",
+      "kind": "excludesPattern",
+      "text": "The rhythm sixteenth note + dotted eighth note never occurs.",
+      "enforced": true,
+      "strength": "required",
+      "origin": {
+        "source": "profile",
+        "label": "The learner profile",
+        "rules": [
+          "ExcludeNotIntroduced"
+        ],
+        "kind": "Derivation",
+        "rationale": "The pattern '16 8.' has not been introduced to giulia yet: it is excluded"
+      },
+      "pattern": "16 8."
+    },
+    {
+      "id": "C2-R7",
+      "kind": "range",
+      "text": "Every note lies between C4 and G5, both included.",
+      "enforced": true,
+      "strength": "required",
+      "origin": {
+        "source": "profile",
+        "label": "The learner profile",
+        "rules": [
+          "RangeFromLearner"
+        ],
+        "kind": "Derivation",
+        "rationale": "Range of giulia: from MIDI note 60 to 79"
+      },
+      "lowestMidi": 60,
+      "highestMidi": 79
+    },
+    {
+      "id": "C2-R8",
+      "kind": "render",
+      "text": "The staff is displayed at least 1.5 times its normal size.",
+      "enforced": true,
+      "strength": "required",
+      "origin": {
+        "source": "need",
+        "needType": "Low vision",
+        "label": "The learner's need “Low vision”",
+        "rules": [
+          "ApplyNeeds"
+        ],
+        "kind": "Derivation",
+        "rationale": "Low vision: the staff must be enlarged at least 1.5 times"
+      },
+      "staffScale": 1.5,
+      "appliedBy": "display"
+    },
+    {
+      "id": "C2-R9",
+      "kind": "handSpan",
+      "text": "No two notes played together by the right hand are further apart than 9 semitones (major sixth).",
+      "enforced": true,
+      "strength": "required",
+      "origin": {
+        "source": "need",
+        "needType": "Hand span limit",
+        "label": "The learner's need “Hand span limit”",
+        "rules": [
+          "ApplyNeeds"
+        ],
+        "kind": "Derivation",
+        "rationale": "Hand span limit of the right hand: at most 9 semitones (major sixth)"
+      },
+      "semitones": 9
+    },
+    {
+      "id": "C2-R10",
+      "kind": "positionChanges",
+      "text": "No melodic leap between two consecutive notes is wider than 9 semitones (major sixth), so the right hand never has to change position.",
+      "enforced": true,
+      "strength": "required",
+      "origin": {
+        "source": "need",
+        "needType": "Hand span limit",
+        "label": "The learner's need “Hand span limit”",
+        "rules": [
+          "ApplyNeeds"
+        ],
+        "kind": "Derivation",
+        "rationale": "Hand span limit of the right hand: at most 9 semitones (major sixth)"
+      },
+      "semitones": 9
+    },
+    {
+      "id": "C2-R11",
+      "kind": "qualityGoal",
+      "text": "Rhythmic complexity is medium: “Mix quarter notes with eighth notes”.",
+      "enforced": true,
+      "strength": "preferred",
+      "origin": {
+        "source": "teacher",
+        "label": "The teacher",
+        "rules": [
+          "CopyQualityGoals"
+        ],
+        "kind": "Refinement",
+        "rationale": "Goal Rhythmic complexity MEDIUM set by the teacher"
+      },
+      "dimension": "RhythmicComplexity",
+      "level": "MEDIUM",
+      "metric": "shortNoteShare",
+      "min": 0.3,
+      "max": 0.6
+    },
+    {
+      "id": "C2-R12",
+      "kind": "qualityGoal",
+      "text": "Melodic complexity is low: “Move mostly by step”.",
+      "enforced": true,
+      "strength": "preferred",
+      "origin": {
+        "source": "qualityModel",
+        "label": "A default of the quality model",
+        "rules": [
+          "ApplyImplicitGoals"
+        ],
+        "kind": "Derivation",
+        "rationale": "The teacher sets no goal for Melodic complexity: the level LOW set by the quality model applies"
+      },
+      "dimension": "MelodicComplexity",
+      "level": "LOW",
+      "metric": "meanLeap",
+      "min": 0,
+      "max": 0.35
+    }
+  ]
+}

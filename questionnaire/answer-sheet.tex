@@ -1,0 +1,151 @@
+% Printable answer sheet for the expert study.
+% Generated from Modeling4GenMusic/experiment/cases/*/requirements.json and case.json.
+% Regenerate if the cases change.
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{array,longtable,booktabs,amssymb,enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\newcommand{\likert}{1~$\square$\quad 2~$\square$\quad 3~$\square$\quad 4~$\square$\quad 5~$\square$}
+\newcommand{\lines}[1]{\par\vspace{2pt}\foreach\i in {1,...,#1}{\rule{\linewidth}{0.3pt}\par\vspace{12pt}}}
+\usepackage{pgffor}
+\begin{document}
+{\Large\bfseries Expert evaluation of music exercises for learners with special needs}\par\medskip
+Case pages: \url{https://TODO.github.io/Modeling4GenMusic/} \quad Expert code: \rule{3cm}{0.3pt}\par\medskip
+Please judge the written notes; playback is only an aid. Requirements marked \emph{(preference)} are wishes, not obligations; \emph{(display)} concerns how the score is shown.
+S = satisfied, P = partly satisfied, N = not satisfied, ? = cannot judge.
+
+\section*{Part A -- About you}
+\begin{enumerate}[label=A\arabic*.,itemsep=6pt]
+\item Role: $\square$ music school / conservatory teacher \quad $\square$ primary or secondary school teacher \quad $\square$ special-education teacher \quad $\square$ music therapist \quad $\square$ other: \rule{3cm}{0.3pt}
+\item Years of music teaching: $\square$ 0--2 \quad $\square$ 3--5 \quad $\square$ 6--10 \quad $\square$ more than 10
+\item Instrument(s) you teach: \rule{8cm}{0.3pt}
+\item Experience with learners with special needs: $\square$ none \quad $\square$ occasional \quad $\square$ regular \quad $\square$ main focus of my work
+\item Use of notation software or digital tools to prepare exercises: $\square$ never \quad $\square$ sometimes \quad $\square$ often
+\end{enumerate}
+
+\clearpage
+\section*{Case C1 -- No special needs (control)}
+\textbf{B1. Requirements.}
+
+\begin{longtable}{@{}p{1.3cm}p{9.9cm}cccc@{}}\toprule ID & Requirement & S & P & N & ?\\\midrule
+C1-R1 & The exercise is in the key of C major. & $\square$ & $\square$ & $\square$ & $\square$\\
+C1-R2 & The exercise is in 4/4 time. & $\square$ & $\square$ & $\square$ & $\square$\\
+C1-R3 & The exercise is 8 bars long. & $\square$ & $\square$ & $\square$ & $\square$\\
+C1-R4 & The tempo is not faster than 80 beats per minute. & $\square$ & $\square$ & $\square$ & $\square$\\
+C1-R5 & The rhythm eighth note + eighth note occurs at least once. & $\square$ & $\square$ & $\square$ & $\square$\\
+C1-R6 & Every note lies between C4 and G5, both included. & $\square$ & $\square$ & $\square$ & $\square$\\
+C1-R7 & Rhythmic complexity is low: “Use mostly quarter notes and half notes”. \emph{(preference)} & $\square$ & $\square$ & $\square$ & $\square$\\
+C1-R8 & Melodic complexity is low: “Move mostly by step”. \emph{(preference)} & $\square$ & $\square$ & $\square$ & $\square$\\
+\bottomrule\end{longtable}
+Comments on specific requirements (cite the ID):\lines{2}
+\textbf{B2.} Taken together, the requirements describe well what this learner needs. \hfill\likert\par\medskip
+\textbf{B3.} Is anything the learner needs missing? Is any requirement unnecessary or wrong?\lines{2}
+\textbf{B4.} This exercise is suitable for this learner. \hfill\likert\par\medskip
+\textbf{B5.} This exercise is musically coherent. \hfill\likert\par\medskip
+\textbf{B6.} Would you give it to this learner?\par\hspace*{1em}$\square$ as it is \quad $\square$ with minor changes \quad $\square$ with major changes \quad $\square$ not at all\par\medskip
+\textbf{B7.} Other comments:\lines{2}
+\clearpage
+\section*{Case C2 -- Low vision and limited hand span}
+\textbf{B1. Requirements.}
+
+\begin{longtable}{@{}p{1.3cm}p{9.9cm}cccc@{}}\toprule ID & Requirement & S & P & N & ?\\\midrule
+C2-R1 & The exercise is in the key of G major. & $\square$ & $\square$ & $\square$ & $\square$\\
+C2-R2 & The exercise is in 4/4 time. & $\square$ & $\square$ & $\square$ & $\square$\\
+C2-R3 & The exercise is 8 bars long. & $\square$ & $\square$ & $\square$ & $\square$\\
+C2-R4 & The tempo is not faster than 72 beats per minute. & $\square$ & $\square$ & $\square$ & $\square$\\
+C2-R5 & The rhythm dotted eighth note + sixteenth note occurs at least 3 times. & $\square$ & $\square$ & $\square$ & $\square$\\
+C2-R6 & The rhythm sixteenth note + dotted eighth note never occurs. & $\square$ & $\square$ & $\square$ & $\square$\\
+C2-R7 & Every note lies between C4 and G5, both included. & $\square$ & $\square$ & $\square$ & $\square$\\
+C2-R8 & The staff is displayed at least 1.5 times its normal size. \emph{(display)} & $\square$ & $\square$ & $\square$ & $\square$\\
+C2-R9 & No two notes played together by the right hand are further apart than 9 semitones (major sixth). & $\square$ & $\square$ & $\square$ & $\square$\\
+C2-R10 & No melodic leap between two consecutive notes is wider than 9 semitones (major sixth), so the right hand never has to change position. & $\square$ & $\square$ & $\square$ & $\square$\\
+C2-R11 & Rhythmic complexity is medium: “Mix quarter notes with eighth notes”. \emph{(preference)} & $\square$ & $\square$ & $\square$ & $\square$\\
+C2-R12 & Melodic complexity is low: “Move mostly by step”. \emph{(preference)} & $\square$ & $\square$ & $\square$ & $\square$\\
+\bottomrule\end{longtable}
+Comments on specific requirements (cite the ID):\lines{2}
+\textbf{B2.} Taken together, the requirements describe well what this learner needs. \hfill\likert\par\medskip
+\textbf{B3.} Is anything the learner needs missing? Is any requirement unnecessary or wrong?\lines{2}
+\textbf{B4.} This exercise is suitable for this learner. \hfill\likert\par\medskip
+\textbf{B5.} This exercise is musically coherent. \hfill\likert\par\medskip
+\textbf{B6.} Would you give it to this learner?\par\hspace*{1em}$\square$ as it is \quad $\square$ with minor changes \quad $\square$ with major changes \quad $\square$ not at all\par\medskip
+\textbf{B7.} Other comments:\lines{2}
+\clearpage
+\section*{Case C3 -- Short attention span and reduced motor speed}
+\textbf{B1. Requirements.}
+
+\begin{longtable}{@{}p{1.3cm}p{9.9cm}cccc@{}}\toprule ID & Requirement & S & P & N & ?\\\midrule
+C3-R1 & The exercise is in the key of C major. & $\square$ & $\square$ & $\square$ & $\square$\\
+C3-R2 & The exercise is in 4/4 time. & $\square$ & $\square$ & $\square$ & $\square$\\
+C3-R3 & The exercise is 4 bars long. & $\square$ & $\square$ & $\square$ & $\square$\\
+C3-R4 & The tempo is not faster than 60 beats per minute. & $\square$ & $\square$ & $\square$ & $\square$\\
+C3-R5 & The rhythm eighth note + eighth note occurs at least once. & $\square$ & $\square$ & $\square$ & $\square$\\
+C3-R6 & Every note lies between C4 and C5, both included. & $\square$ & $\square$ & $\square$ & $\square$\\
+C3-R7 & Rhythmic complexity is low: “Use mostly quarter notes and half notes”. \emph{(preference)} & $\square$ & $\square$ & $\square$ & $\square$\\
+C3-R8 & Melodic complexity is low: “Move mostly by step”. \emph{(preference)} & $\square$ & $\square$ & $\square$ & $\square$\\
+\bottomrule\end{longtable}
+Comments on specific requirements (cite the ID):\lines{2}
+\textbf{B2.} Taken together, the requirements describe well what this learner needs. \hfill\likert\par\medskip
+\textbf{B3.} Is anything the learner needs missing? Is any requirement unnecessary or wrong?\lines{2}
+\textbf{B4.} This exercise is suitable for this learner. \hfill\likert\par\medskip
+\textbf{B5.} This exercise is musically coherent. \hfill\likert\par\medskip
+\textbf{B6.} Would you give it to this learner?\par\hspace*{1em}$\square$ as it is \quad $\square$ with minor changes \quad $\square$ with major changes \quad $\square$ not at all\par\medskip
+\textbf{B7.} Other comments:\lines{2}
+\clearpage
+\section*{Case C4 -- Visual crowding}
+\textbf{B1. Requirements.}
+
+\begin{longtable}{@{}p{1.3cm}p{9.9cm}cccc@{}}\toprule ID & Requirement & S & P & N & ?\\\midrule
+C4-R1 & The exercise is in the key of F major. & $\square$ & $\square$ & $\square$ & $\square$\\
+C4-R2 & The exercise is in 3/4 time. & $\square$ & $\square$ & $\square$ & $\square$\\
+C4-R3 & The exercise is 8 bars long. & $\square$ & $\square$ & $\square$ & $\square$\\
+C4-R4 & The tempo is not faster than 76 beats per minute. & $\square$ & $\square$ & $\square$ & $\square$\\
+C4-R5 & The rhythm eighth note + eighth note occurs at least once. \emph{(preference)} & $\square$ & $\square$ & $\square$ & $\square$\\
+C4-R6 & Every note lies between C4 and F5, both included. & $\square$ & $\square$ & $\square$ & $\square$\\
+C4-R7 & The staff is displayed at least 1.8 times its normal size. \emph{(display)} & $\square$ & $\square$ & $\square$ & $\square$\\
+C4-R8 & The rhythm sixteenth note + sixteenth note never occurs. & $\square$ & $\square$ & $\square$ & $\square$\\
+C4-R9 & Rhythmic complexity is medium: “Mix quarter notes with eighth notes”. \emph{(preference)} & $\square$ & $\square$ & $\square$ & $\square$\\
+C4-R10 & Melodic complexity is low: “Move mostly by step”. \emph{(preference)} & $\square$ & $\square$ & $\square$ & $\square$\\
+\bottomrule\end{longtable}
+Comments on specific requirements (cite the ID):\lines{2}
+\textbf{B2.} Taken together, the requirements describe well what this learner needs. \hfill\likert\par\medskip
+\textbf{B3.} Is anything the learner needs missing? Is any requirement unnecessary or wrong?\lines{2}
+\textbf{B4.} This exercise is suitable for this learner. \hfill\likert\par\medskip
+\textbf{B5.} This exercise is musically coherent. \hfill\likert\par\medskip
+\textbf{B6.} Would you give it to this learner?\par\hspace*{1em}$\square$ as it is \quad $\square$ with minor changes \quad $\square$ with major changes \quad $\square$ not at all\par\medskip
+\textbf{B7.} Other comments:\lines{2}
+\clearpage
+\section*{Case C5 -- Fixed hand position and narrow hand span}
+\textbf{B1. Requirements.}
+
+\begin{longtable}{@{}p{1.3cm}p{9.9cm}cccc@{}}\toprule ID & Requirement & S & P & N & ?\\\midrule
+C5-R1 & The exercise is in the key of C major. & $\square$ & $\square$ & $\square$ & $\square$\\
+C5-R2 & The exercise is in 4/4 time. & $\square$ & $\square$ & $\square$ & $\square$\\
+C5-R3 & The exercise is 8 bars long. & $\square$ & $\square$ & $\square$ & $\square$\\
+C5-R4 & The tempo is not faster than 72 beats per minute. & $\square$ & $\square$ & $\square$ & $\square$\\
+C5-R5 & The rhythm eighth note + eighth note occurs at least once. & $\square$ & $\square$ & $\square$ & $\square$\\
+C5-R6 & Every note lies between C4 and G5, both included. & $\square$ & $\square$ & $\square$ & $\square$\\
+C5-R7 & Every note lies between C4 and G4, both included. & $\square$ & $\square$ & $\square$ & $\square$\\
+C5-R8 & No two notes played together by the right hand are further apart than 7 semitones (perfect fifth). & $\square$ & $\square$ & $\square$ & $\square$\\
+C5-R9 & No melodic leap between two consecutive notes is wider than 7 semitones (perfect fifth), so the right hand never has to change position. & $\square$ & $\square$ & $\square$ & $\square$\\
+C5-R10 & Melodic complexity is low: “Move mostly by step”. \emph{(preference)} & $\square$ & $\square$ & $\square$ & $\square$\\
+C5-R11 & Rhythmic complexity is low: “Use mostly quarter notes and half notes”. \emph{(preference)} & $\square$ & $\square$ & $\square$ & $\square$\\
+\bottomrule\end{longtable}
+Comments on specific requirements (cite the ID):\lines{2}
+\textbf{B2.} Taken together, the requirements describe well what this learner needs. \hfill\likert\par\medskip
+\textbf{B3.} Is anything the learner needs missing? Is any requirement unnecessary or wrong?\lines{2}
+\textbf{B4.} This exercise is suitable for this learner. \hfill\likert\par\medskip
+\textbf{B5.} This exercise is musically coherent. \hfill\likert\par\medskip
+\textbf{B6.} Would you give it to this learner?\par\hspace*{1em}$\square$ as it is \quad $\square$ with minor changes \quad $\square$ with major changes \quad $\square$ not at all\par\medskip
+\textbf{B7.} Other comments:\lines{2}
+\clearpage
+\section*{Part C -- Overall}
+(1 = strongly disagree \dots{} 5 = strongly agree)\par\medskip
+\textbf{C1.} Knowing where each requirement comes from helped me judge the exercise. \hfill\likert\par\medskip
+\textbf{C2.} I would trust exercises produced in this way after checking them myself. \hfill\likert\par\medskip
+\textbf{C3.} A tool like this would save me time preparing exercises for learners with special needs. \hfill\likert\par\medskip
+\textbf{C4.} Which needs of your learners would you want to describe, that you have not seen here?\lines{3}
+\textbf{C5.} Any other comment:\lines{3}
+\end{document}
