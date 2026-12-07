@@ -1,10 +1,12 @@
-# Publishes the static demo in dist-demo/ on GitHub Pages at every push to main that changes it.
-name: Publish demo
+# Publishes on GitHub Pages, at every push to main that changes them:
+#   /          the static demo of the studio (dist-demo/)
+#   /experts/  the case pages for the expert study (dist-experts/)
+name: Publish demo and expert pages
 
 on:
   push:
     branches: [main]
-    paths: ['dist-demo/**', '.github/workflows/pages.yml']
+    paths: ['dist-demo/**', 'dist-experts/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:
@@ -24,9 +26,16 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Assemble the site
+        run: |
+          mkdir -p _site
+          cp -R dist-demo/. _site/
+          mkdir -p _site/experts
+          cp -R dist-experts/. _site/experts/
+          touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist-demo
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
